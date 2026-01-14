@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SQL Mastery - Advanced Learning Platform</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-database"></i>
+                <span>SQL Mastery</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#quiz" class="nav-link active" data-section="quiz">Daily Quiz</a></li>
+                <li><a href="#problems" class="nav-link" data-section="problems">Problems</a></li>
+                <li><a href="#fun-facts" class="nav-link" data-section="fun-facts">Fun Facts</a></li>
+            </ul>
+            <div class="streak-display">
+                <i class="fas fa-fire"></i>
+                <span id="streak-count">0</span>
+                <span class="streak-label">Day Streak</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Container -->
+    <main class="main-container">
+        <!-- Daily Quiz Section -->
+        <section id="quiz" class="section active">
+            <div class="quiz-container">
+                <div class="quiz-header">
+                    <h1><i class="fas fa-calendar-day"></i> Daily Quiz</h1>
+                    <p class="subtitle">Test your SQL knowledge and maintain your streak!</p>
+                </div>
+
+                <!-- Streak Info Card -->
+                <div class="streak-card">
+                    <div class="streak-info">
+                        <div class="streak-icon">
+                            <i class="fas fa-fire"></i>
+                        </div>
+                        <div class="streak-details">
+                            <h2 id="current-streak">0</h2>
+                            <p>Day Streak</p>
+                            <div class="streak-progress">
+                                <div class="progress-bar" id="streak-progress"></div>
+                            </div>
+                        </div>
+                        <div class="streak-stats">
+                            <div class="stat-item">
+                                <span class="stat-value" id="total-quizzes">0</span>
+                                <span class="stat-label">Total Quizzes</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-value" id="accuracy">0%</span>
+                                <span class="stat-label">Accuracy</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quiz Question Card -->
+                <div class="quiz-card" id="quiz-card">
+                    <div class="question-header">
+                        <span class="difficulty-badge" id="question-difficulty">Beginner</span>
+                        <span class="points-badge" id="question-points">10 pts</span>
+                    </div>
+                    <div class="question-content">
+                        <h3 id="question-text">Loading question...</h3>
+                        <div class="code-editor-container">
+                            <textarea id="sql-editor" placeholder="Write your SQL query here..." spellcheck="false"></textarea>
+                            <div class="editor-actions">
+                                <button class="btn btn-secondary" id="format-btn">
+                                    <i class="fas fa-code"></i> Format
+                                </button>
+                                <button class="btn btn-secondary" id="clear-btn">
+                                    <i class="fas fa-eraser"></i> Clear
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="quiz-actions">
+                        <button class="btn btn-primary" id="submit-answer">
+                            <i class="fas fa-paper-plane"></i> Submit Answer
+                        </button>
+                        <button class="btn btn-outline" id="hint-btn">
+                            <i class="fas fa-lightbulb"></i> Get Hint
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Result Card (hidden initially) -->
+                <div class="result-card hidden" id="result-card">
+                    <div class="result-icon" id="result-icon"></div>
+                    <h3 id="result-title"></h3>
+                    <p id="result-message"></p>
+                    <div class="explanation-box" id="explanation-box"></div>
+                    <button class="btn btn-primary" id="next-question">
+                        <i class="fas fa-arrow-right"></i> Next Question
+                    </button>
+                </div>
+
+                <!-- Generate New Question Button -->
+                <div class="generate-section">
+                    <button class="btn btn-ai" id="generate-question">
+                        <i class="fas fa-robot"></i> Generate AI Question
+                    </button>
+                    <p class="generate-hint">Let AI create a custom question based on your skill level</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Problems Section -->
+        <section id="problems" class="section">
+            <div class="problems-container">
+                <div class="problems-header">
+                    <h1><i class="fas fa-code"></i> Practice Problems</h1>
+                    <p class="subtitle">Level up your SQL skills with real-world scenarios</p>
+                </div>
+
+                <!-- Difficulty Filter -->
+                <div class="difficulty-filter">
+                    <button class="filter-btn active" data-difficulty="all">All</button>
+                    <button class="filter-btn" data-difficulty="beginner">Beginner</button>
+                    <button class="filter-btn" data-difficulty="intermediate">Intermediate</button>
+                    <button class="filter-btn" data-difficulty="advanced">Advanced</button>
+                </div>
+
+                <!-- Problems Grid -->
+                <div class="problems-grid" id="problems-grid">
+                    <!-- Problems will be dynamically loaded here -->
+                </div>
+
+                <!-- Problem Detail Modal -->
+                <div class="modal hidden" id="problem-modal">
+                    <div class="modal-content">
+                        <span class="close-modal">&times;</span>
+                        <div class="modal-header">
+                            <span class="difficulty-badge" id="modal-difficulty"></span>
+                            <span class="points-badge" id="modal-points"></span>
+                        </div>
+                        <h2 id="modal-question"></h2>
+                        <div class="code-editor-container">
+                            <textarea id="modal-sql-editor" placeholder="Write your SQL query here..." spellcheck="false"></textarea>
+                        </div>
+                        <div class="modal-actions">
+                            <button class="btn btn-primary" id="submit-problem">Submit Solution</button>
+                            <button class="btn btn-outline" id="show-solution">Show Solution</button>
+                        </div>
+                        <div class="solution-box hidden" id="solution-box"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Fun Facts Section -->
+        <section id="fun-facts" class="section">
+            <div class="facts-container">
+                <div class="facts-header">
+                    <h1><i class="fas fa-star"></i> SQL Fun Facts</h1>
+                    <p class="subtitle">Discover interesting facts about SQL and databases</p>
+                </div>
+
+                <!-- Card Slider -->
+                <div class="slider-wrapper">
+                    <button class="slider-btn prev-btn" id="prev-fact">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <div class="facts-slider" id="facts-slider">
+                        <!-- Fun fact cards will be dynamically loaded here -->
+                    </div>
+                    <button class="slider-btn next-btn" id="next-fact">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+
+                <!-- Slider Indicators -->
+                <div class="slider-indicators" id="slider-indicators">
+                    <!-- Indicators will be dynamically generated -->
+                </div>
+                
+                <!-- Generate New Fact Button -->
+                <div class="generate-section" style="margin-top: 2rem;">
+                    <button class="btn btn-ai" id="generate-fact">
+                        <i class="fas fa-magic"></i> Generate New Fun Fact
+                    </button>
+                    <p class="generate-hint">Get unlimited fun facts about SQL and databases!</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay hidden" id="loading-overlay">
+        <div class="spinner"></div>
+        <p>Generating AI question...</p>
+    </div>
+
+    <!-- Scripts -->
+    <!-- Load button fix first to ensure buttons work immediately -->
+    <script src="js/button-fix.js"></script>
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>
+
